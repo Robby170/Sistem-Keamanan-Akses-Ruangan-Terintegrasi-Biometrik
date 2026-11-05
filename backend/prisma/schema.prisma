@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccessStatus {
+  GRANTED
+  DENIED
+}
+
+enum UserRole {
+  MAHASISWA
+  KARYAWAN
+  ADMIN
+}
+
+model User {
+  id          String      @id @default(uuid())
+  nip         String      @unique
+  name        String
+  email       String      @unique
+  role        UserRole    @default(MAHASISWA)
+  department  String?
+  faceData    String?     @db.LongText
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  accessLogs  AccessLog[]
+
+  @@index([nip])
+  @@index([email])
+  @@map("users")
+}
+
+model AccessLog {
+  id          String       @id @default(uuid())
+  userId      String?
+  status      AccessStatus
+  confidence  Float?
+  snapshotUrl String?      @db.Text
+  deviceId    String?
+  roomName    String?
+  ipAddress   String?
+  timestamp   DateTime     @default(now())
+
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([timestamp])
+  @@index([status])
+  @@map("access_logs")
+}

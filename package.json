@@ -1,0 +1,20 @@
+{
+  "name": "iot-biometric-access",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "@nestjs/config": "^12.1.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1"
+  }
+}

@@ -1,0 +1,60 @@
+# ===== Dependencies =====
+node_modules/
+**/node_modules/
+
+# ===== Build output =====
+backend/dist/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# ===== Environment variables (JANGAN di-commit) =====
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# ===== Upload / snapshot wajah (data biometrik, privasi!) =====
+backend/uploads/
+uploads/
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Next.js =====
+frontend/next-env.d.ts
+
+# ===== Prisma =====
+# Folder migrations SEBAIKNYA di-commit. Yang di-ignore hanya database lokal:
+*.db
+*.db-journal
+*.sqlite
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Editor / IDE =====
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# ===== Testing / coverage =====
+coverage/
+.nyc_output/
+
+# ===== Temporary =====
+tmp/
+temp/
+*.tmp
