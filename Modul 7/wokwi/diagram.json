@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "Lab 5 CoAP Benchmark",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultra", "top": -90, "left": 240, "attrs": { "distance": "180" } },
+    { "type": "wokwi-led", "id": "siren", "top": 110, "left": 250, "attrs": { "color": "red", "label": "Siren" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 180, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:5", "ultra:TRIG", "green", [] ],
+    [ "esp:18", "ultra:ECHO", "blue", [] ],
+    [ "ultra:VCC", "esp:VIN", "red", [] ],
+    [ "ultra:GND", "esp:GND.1", "black", [] ],
+    [ "esp:2", "r1:1", "green", [] ],
+    [ "r1:2", "siren:A", "green", [] ],
+    [ "siren:C", "esp:GND.2", "black", [] ]
+  ]
+}

@@ -1,0 +1,7 @@
+aiocoap
+fastapi
+uvicorn[standard]
+httpx
+paho-mqtt
+matplotlib
+pandas

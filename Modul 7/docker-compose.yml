@@ -1,0 +1,24 @@
+services:
+  http-server:
+    build: .
+    command: ["uvicorn", "app.http_server:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+  coap-server:
+    build: .
+    command: ["python", "-m", "app.coap_server"]
+    ports: ["5683:5683/udp"]
+  bench-client:
+    build: .
+    container_name: lab5_bench_client
+    command: ["sh", "-c", "sleep infinity"]
+    cap_add: [NET_ADMIN]
+    depends_on: [http-server, mosquitto, coap-server]
+    volumes:
+      - ./app:/app/app
+      - ./benchmark_results.csv:/app/benchmark_results.csv
+    working_dir: /app
