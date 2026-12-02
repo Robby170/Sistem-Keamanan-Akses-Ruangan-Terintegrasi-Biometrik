@@ -1,5 +1,5 @@
 __pycache__/
 .venv/
 *.py[cod]
-benchmark_results.csv
-plots/*.png
+/.pio/
+/wokwi/.pio/
